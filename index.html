@@ -358,21 +358,20 @@
     let pollTimer = null;
     let currentPhase = 'idle';
 
-    // Rampa curta para o técnico não ficar esperando: em conexão comum,
-    // a meta é concluir em torno de 10 a 20 segundos.
+    // Ordem igual à do Speedtest: primeiro o ping inteiro, depois todo o
+    // download e só no fim todo o upload. Nada de intercalar as fases.
     const measurements = [
       { type: 'latency', numPackets: 1 },
-      { type: 'download', bytes: 1e5, count: 1, bypassMinDuration: true },
       { type: 'latency', numPackets: 12 },
       { type: 'download', bytes: 1e5, count: 4 },
       { type: 'download', bytes: 1e6, count: 4 },
+      { type: 'download', bytes: 1e7, count: 3 },
+      { type: 'download', bytes: 2.5e7, count: 2 },
+      { type: 'download', bytes: 1e8, count: 1 },
       { type: 'upload', bytes: 1e5, count: 4 },
       { type: 'upload', bytes: 1e6, count: 3 },
-      { type: 'download', bytes: 1e7, count: 3 },
       { type: 'upload', bytes: 1e7, count: 2 },
-      { type: 'download', bytes: 2.5e7, count: 2 },
       { type: 'upload', bytes: 2.5e7, count: 2 },
-      { type: 'download', bytes: 1e8, count: 1 },
       { type: 'upload', bytes: 5e7, count: 1 }
     ];
 
@@ -420,6 +419,7 @@
         currentUnit.textContent = 'ms';
         setGauge(0);
         setActiveCard('ping');
+        status.textContent = '1 de 3 — medindo o ping…';
       } else if (type === 'upload') {
         currentPhase = 'upload';
         phase.textContent = 'Upload';
@@ -427,6 +427,7 @@
         currentUnit.textContent = 'Mbps';
         setGauge(upload / 1e6);
         setActiveCard('upload');
+        status.textContent = '3 de 3 — medindo o upload…';
       } else if (type === 'download') {
         currentPhase = 'download';
         phase.textContent = 'Download';
@@ -434,6 +435,7 @@
         currentUnit.textContent = 'Mbps';
         setGauge(download / 1e6);
         setActiveCard('download');
+        status.textContent = '2 de 3 — medindo o download…';
       }
     }
 
@@ -472,7 +474,7 @@
       currentUnit.textContent = 'Mbps';
       phase.textContent = 'Ping';
       status.classList.remove('error');
-      status.textContent = 'Testando… não feche esta tela.';
+      status.textContent = '1 de 3 — medindo o ping…';
       startButton.disabled = true;
       startButton.textContent = 'Testando…';
       setGauge(0);
