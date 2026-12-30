@@ -62,7 +62,7 @@
       box-shadow: 0 16px 38px rgba(0,0,0,.24);
     }
 
-    .logo svg { width: 42px; height: 42px; }
+    .logo svg { width: 50px; height: 50px; }
 
     h1 {
       margin: 0;
@@ -273,14 +273,19 @@
   <main>
     <header>
       <div class="logo" aria-hidden="true">
-        <svg viewBox="0 0 64 64" role="img">
-          <path d="M14 8l10 10-8 5zM50 8L40 18l8 5z" fill="#31d7ff"/>
-          <path d="M16 22c3-8 9-12 16-12s13 4 16 12c3 9 1 20-6 27-3 3-6 5-10 5s-7-2-10-5c-7-7-9-18-6-27z" fill="#f4fbff"/>
-          <path d="M32 13c-5 5-7 12-6 19 1 6 3 10 6 14 3-4 5-8 6-14 1-7-1-14-6-19z" fill="#0b2942"/>
-          <circle cx="23" cy="31" r="3" fill="#071827"/>
-          <circle cx="41" cy="31" r="3" fill="#071827"/>
-          <path d="M28 43h8l-4 5z" fill="#071827"/>
-          <path d="M32 48v4m0 0c-2 3-6 3-8 1m8-1c2 3 6 3 8 1" fill="none" stroke="#071827" stroke-width="2.4" stroke-linecap="round"/>
+        <svg viewBox="0 0 120 120" role="img" aria-label="Silhueta de husky">
+          <defs>
+            <linearGradient id="huskyGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="58%" stop-color="#bdefff"/>
+              <stop offset="100%" stop-color="#31d7ff"/>
+            </linearGradient>
+          </defs>
+          <!-- Silhueta da cabeça do husky: orelhas pontudas e pelagem lateral marcada. -->
+          <path d="M24 6 L43 29 C48 24 54 21 60 21 C66 21 72 24 77 29 L96 6 L92 41 C101 54 102 71 94 85 L106 94 L89 96 L94 111 L75 101 L68 117 L60 104 L52 117 L45 101 L26 111 L31 96 L14 94 L26 85 C18 71 19 54 28 41 Z" fill="url(#huskyGradient)"/>
+          <path d="M60 32 C49 32 41 42 39 55 C37 69 45 85 60 97 C75 85 83 69 81 55 C79 42 71 32 60 32 Z" fill="#071827"/>
+          <path d="M43 58 L54 54 L50 62 L41 62 Z M77 58 L66 54 L70 62 L79 62 Z" fill="#31d7ff"/>
+          <path d="M52 79 L68 79 L60 89 Z" fill="#f4fbff"/>
         </svg>
       </div>
       <div>
@@ -353,20 +358,22 @@
     let pollTimer = null;
     let currentPhase = 'idle';
 
+    // Rampa curta para o técnico não ficar esperando: em conexão comum,
+    // a meta é concluir em torno de 10 a 20 segundos.
     const measurements = [
       { type: 'latency', numPackets: 1 },
       { type: 'download', bytes: 1e5, count: 1, bypassMinDuration: true },
-      { type: 'latency', numPackets: 20 },
-      { type: 'download', bytes: 1e5, count: 9 },
-      { type: 'download', bytes: 1e6, count: 8 },
-      { type: 'upload', bytes: 1e5, count: 8 },
-      { type: 'upload', bytes: 1e6, count: 6 },
-      { type: 'download', bytes: 1e7, count: 6 },
-      { type: 'upload', bytes: 1e7, count: 4 },
-      { type: 'download', bytes: 2.5e7, count: 4 },
-      { type: 'upload', bytes: 2.5e7, count: 4 },
-      { type: 'download', bytes: 1e8, count: 3 },
-      { type: 'upload', bytes: 5e7, count: 3 }
+      { type: 'latency', numPackets: 12 },
+      { type: 'download', bytes: 1e5, count: 4 },
+      { type: 'download', bytes: 1e6, count: 4 },
+      { type: 'upload', bytes: 1e5, count: 4 },
+      { type: 'upload', bytes: 1e6, count: 3 },
+      { type: 'download', bytes: 1e7, count: 3 },
+      { type: 'upload', bytes: 1e7, count: 2 },
+      { type: 'download', bytes: 2.5e7, count: 2 },
+      { type: 'upload', bytes: 2.5e7, count: 2 },
+      { type: 'download', bytes: 1e8, count: 1 },
+      { type: 'upload', bytes: 5e7, count: 1 }
     ];
 
     function formatMbps(bps) {
@@ -475,6 +482,8 @@
         engine = new SpeedTest({
           autoStart: false,
           measurements,
+          bandwidthFinishRequestDuration: 750,
+          abortRequestDuration: 6000,
           measureDownloadLoadedLatency: false,
           measureUploadLoadedLatency: false
         });
