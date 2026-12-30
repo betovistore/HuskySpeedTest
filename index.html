@@ -4,8 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#071827">
-  <meta name="description" content="Teste interno de velocidade da Husky Telecom: download, upload e ping.">
+  <meta name="description" content="Teste de velocidade da Husky Telecom: ping, download e upload em poucos segundos.">
   <title>Husky Telecom — Teste de velocidade</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <!-- Prévia ao compartilhar o link (WhatsApp, Telegram, etc.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Husky Telecom">
+  <meta property="og:title" content="Husky Telecom — Teste de velocidade">
+  <meta property="og:description" content="Teste de velocidade da Husky Telecom: ping, download e upload em poucos segundos.">
+  <meta property="og:url" content="https://huskytelecom.github.io/">
+  <meta property="og:image" content="https://huskytelecom.github.io/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Husky Telecom — Teste de velocidade: ping, download e upload">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Husky Telecom — Teste de velocidade">
+  <meta name="twitter:description" content="Teste de velocidade da Husky Telecom: ping, download e upload em poucos segundos.">
+  <meta name="twitter:image" content="https://huskytelecom.github.io/preview.png">
   <style>
     :root {
       color-scheme: dark;
@@ -51,18 +66,13 @@
     }
 
     .logo {
-      width: 58px;
-      height: 58px;
+      width: 76px;
+      height: 76px;
       flex: 0 0 auto;
-      display: grid;
-      place-items: center;
-      border: 1px solid var(--card-border);
-      border-radius: 18px;
-      background: linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,255,255,.05));
-      box-shadow: 0 16px 38px rgba(0,0,0,.24);
+      filter: drop-shadow(0 10px 22px rgba(0,0,0,.35));
     }
 
-    .logo svg { width: 50px; height: 50px; }
+    .logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 
     h1 {
       margin: 0;
@@ -272,21 +282,8 @@
 <body>
   <main>
     <header>
-      <div class="logo" aria-hidden="true">
-        <svg viewBox="0 0 120 120" role="img" aria-label="Silhueta de husky">
-          <defs>
-            <linearGradient id="huskyGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#ffffff"/>
-              <stop offset="58%" stop-color="#bdefff"/>
-              <stop offset="100%" stop-color="#31d7ff"/>
-            </linearGradient>
-          </defs>
-          <!-- Silhueta da cabeça do husky: orelhas pontudas e pelagem lateral marcada. -->
-          <path d="M24 6 L43 29 C48 24 54 21 60 21 C66 21 72 24 77 29 L96 6 L92 41 C101 54 102 71 94 85 L106 94 L89 96 L94 111 L75 101 L68 117 L60 104 L52 117 L45 101 L26 111 L31 96 L14 94 L26 85 C18 71 19 54 28 41 Z" fill="url(#huskyGradient)"/>
-          <path d="M60 32 C49 32 41 42 39 55 C37 69 45 85 60 97 C75 85 83 69 81 55 C79 42 71 32 60 32 Z" fill="#071827"/>
-          <path d="M43 58 L54 54 L50 62 L41 62 Z M77 58 L66 54 L70 62 L79 62 Z" fill="#31d7ff"/>
-          <path d="M52 79 L68 79 L60 89 Z" fill="#f4fbff"/>
-        </svg>
+      <div class="logo">
+        <img src="logo.png" alt="Husky branco de perfil, marca da Husky Telecom">
       </div>
       <div>
         <h1>HUSKY <span>TELECOM</span></h1>
